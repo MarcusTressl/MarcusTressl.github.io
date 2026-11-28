@@ -1,0 +1,13 @@
+
+<style type="text/css">
+table.main 			{	border-collapse:collapse;
+								border:0.1em solid;
+								border-color: rgb(69,69,69);
+								width:100%;										}
+tr.main_top_row 	{	background-color:#dddddd;				}
+.main 					{	border:1px solid;
+								border-color: rgb(69,69,69);
+								padding:		2px 10px 2px 10px;	}
+td.main_top_cell {	border-top-width:0.1em;					}
+.pale					{	color:		#8A8A53;							}
+</style>

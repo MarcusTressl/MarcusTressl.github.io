@@ -1,0 +1,9 @@
+nds:montglane13
+radmin_Passau:2jose0marcus4
+radmin_Regensburg:dedekind01
+spec:nk*bw+gr8
+:	Diese Datei soll NICHT auf einem öffentlichen Server liegen und dient zur Verschlüsselung!
+:   Syntax der Passwortnotierung:
+:	"Passwortbezeichner (ohne :)":"beliebiges Passwort (: erlaubt)"
+:	Kommentare wie dieser dürfen nach einem Doppelpunkt AM ZEILENANFANG enthalten sein.
+:	Die Kommentare müssen VOR DER VERSCHLÜSSELUNG geschrieben werden

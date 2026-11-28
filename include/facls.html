@@ -1,0 +1,573 @@
+<!DOCTYPE html public "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+<html>
+<head>
+  <title>FACLs</title>
+  <meta name="author" content="Mike Middleton" />
+  <meta name="generator" content="RZ-Bibliothek der Uni Regensburg" />
+  <meta http-equiv="content-type" content="text/html; charset=iso-8859-1" />
+  <meta name="description" content="RZ-Serverdokumentation: File Access Control Lists" />
+  <meta name="keywords" content="RZ Server Dokumentation File Access Control Lists FACL ACL" />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet"  media="all" title="default" href="/CSS_SSI/RZ/rz-neu.css"/>
+  <link rel="stylesheet"  media="print" title="default" href="/CSS_SSI/RZ/rz-neu_p.css"/>
+  <link rel="shortcut icon" href="/images/pictograms/favicon_rz.ico">
+</head>
+<body text="#000000" bgcolor="#FFFFFF" class="default">
+<a name="TOP" id="TOP"><!-- Start des RZ-Kopfs --></a><table bgcolor="#00008B" border="0" cellpadding="3" cellspacing="0" width="100%">
+<tr>
+<td>
+<table bgcolor="#FFFFFF" border="0" cellpadding="2" cellspacing="0" width="100%">
+<tr bgcolor="#E0F0FF">
+<td align="Center" width="1%">
+<a href="http://www.uni-regensburg.de/"><img src="/images/Aktuelles/Siegel-bw25.gif" alt="Universit&auml;t" width="25" height="25" border="0" /></a></td>
+<td align="Center" width="98%">
+<table border="0" cellpadding="1" cellspacing="0" width="100%">
+<tr>
+<td align="Left" width="27%" class="ueber2">
+CGI-Server</td>
+<td align="Center" width="46%" class="ueber1">
+File Access Control Lists</td>
+<td align="Right" width="27%" class="ueber2">
+Dokumentation</td>
+</tr>
+</table>
+</td>
+<td align="Center" width="1%">
+<a href="http://www.uni-regensburg.de/Einrichtungen/Rechenzentrum/"><img src="/images/Aktuelles/kopf77-25.gif" alt="Rechenzentrum" width="25" height="25" border="0" /></a></td>
+</tr>
+<tr bgcolor="#99CCEE">
+<td colspan="3">
+<table border="0" cellpadding="1" cellspacing="0" width="100%">
+<tr>
+<td align="Left" width="30%" class="ueber3">
+&nbsp;</td>
+<td align="Center" width="40%">
+<table border="0" cellpadding="2" cellspacing="0" width="100%">
+<tr>
+<td width="30%">
+<table border="3" cellpadding="1" cellspacing="0" width="100%">
+<tr>
+<td align="Center" valign="Middle" class="sansserif">
+<a href="/">CGI-Home</a></td>
+</tr>
+</table>
+</td>
+<td width="5%">
+<img src="/images/allgemein/leer.gif" alt=" " width="5" height="1" border="0" /></td>
+<td width="30%">
+<table border="3" cellpadding="1" cellspacing="0" width="100%">
+<tr>
+<td align="Center" valign="Middle" class="sansserif">
+Impressum</td>
+</tr>
+</table>
+</td>
+<td width="5%">
+<img src="/images/allgemein/leer.gif" alt=" " width="5" height="1" border="0" /></td>
+<td width="30%">
+<table border="3" cellpadding="1" cellspacing="0" width="100%">
+<tr>
+<td align="Center" valign="Middle" class="sansserif">
+<a href="/WWW_Server/Dokumentation/">Server-Doku</a></td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+<td align="Right" width="30%" class="ueber3">
+&nbsp;</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<a name="RZ_L0" id="RZ_L0"><!-- Start des Inhalts --></a><p>&nbsp;</p>
+<a name="rechte" id="rechte"><!--Ankerpunkt1--></a><a name="RZ_L1" id="RZ_L1"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text1"> Schreib- und Leserechte</span></td>
+<td align="Right">
+<a href="#RZ_L0"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L2"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Die Dateizugriffsrechte auf Unix sind relativ einfach. Grunds&auml;tzlich gibt es nur Rechte f&uuml;r "owner" (auch "user" genannt), "group" und "other".</p>
+<p>Auf den WWW-Servern l&auml;uft der Server unter dem Account "<TT>www-httpd</TT>" mit der Gruppe "<TT>www</TT>". Da es nicht sinnvoll w&auml;re, die betroffenen Benutzer in diese Gruppe aufzunehmen, m&uuml;ssen alle Dateien, die vom Server lesbar sein sollen, die Rechte "<TT>******r**</TT>" haben. Solche Dateien sind dann f&uuml;r alle Benutzer der Uni (und FH) mit einem Unix-Account lesbar.</p>
+<p>Wenn der Server f&uuml;r eine Datei Schreibrechte ben&ouml;tigt, wird die Sache noch gef&auml;hrlicher. F&uuml;r die Datei m&uuml;ssen in diesem Fall alle Benutzer Schreibrechte haben.</p>
+<p>Obwohl es (manchmal) funktioniert, ist das immer noch nicht zufriedenstellend: schlie&szlig;lich darf jeder die Datei noch &auml;ndern. Die einzige L&ouml;sung zu diesem Problem ist leider umst&auml;ndlich: Die <I>File Access Control List</I> erlaubt eine gezielte Zugangskontrolle zu einer Datei. Jede Datei hat eine FACL, die man mit den Kommandos <TT>getfacl</TT> und <TT>setfacl</TT> anschauen oder &auml;ndern kann.</p>
+<a name="Inhalt" id="Inhalt"><!--Ankerpunkt1--></a><a name="RZ_L2" id="RZ_L2"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text1">Inhalt</span></td>
+<td align="Right">
+<a href="#RZ_L1"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L3"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<table bgcolor="" border="0" cellpadding="0" cellspacing="0">
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="5" border="0" /></td>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="5" border="0" /></td>
+</tr>
+<tr>
+<td colspan="2">
+<a href="#FACLs">FACLs</a>
+ </td>
+</tr>
+<tr>
+<td colspan="2">
+<a href="#setfacl">Das Kommando <TT>setfacl.php</TT></a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#hide">Dateien oder Verzeichnisse unsichtbar machen: <TT>hide</TT></a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#grantserver">Dateien oder Verzeichnisse f&uuml;r den Server schreibbar machen: <TT>grantserver</TT></a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#clearfacl">FACLs l&ouml;schen: <TT>clearfacl</TT></a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#setfacl_2">Benutzung des Kommandos <TT>setfacl.php</TT></a>
+ </td>
+</tr>
+<tr>
+<td colspan="2">
+<a href="#Kochrezepte">Kochrezepte f&uuml;r <TT>setfacl</TT></a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#datei_read">Eine Datei nur f&uuml;r Owner und Server lesbar machen</a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#datei_write">Eine Datei nur f&uuml;r Owner und Server schreib- und lesbar machen</a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#dir_read">Ein Verzeichnis nur f&uuml;r Owner und Server lesbar machen</a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#dir_write">Ein Verzeichnis nur f&uuml;r Owner und Server schreib- und lesbar machen</a>
+ </td>
+</tr>
+<tr>
+<td>
+<img src="/images/allgemein/leer.gif" alt=" " width="10" height="1" border="0" /></td>
+<td>
+<a href="#entfernen">FACLs entfernen</a>
+ </td>
+</tr>
+</table>
+<p>&nbsp;</p>
+<a name="FACLs" id="FACLs"><!--Ankerpunkt1--></a><a name="RZ_L3" id="RZ_L3"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text1">FACLs</span></td>
+<td align="Right">
+<a href="#RZ_L2"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L4"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Das Kommando<BR>
+   <TT>&nbsp;getfacl <I>datei</I></TT><BR>
+   gibt die "access control list" f&uuml;r <TT><I>datei</I></TT> (eine Datei oder ein Verzeichnis) aus.</p>
+<p>Da das Kommando <TT>setfacl</TT> recht kompliziert ist, wurden einige andere M&ouml;glichkeiten geschaffen, die Schreib- und Leserechte der Dateien und Verzeichnisse zu steuern:</p>
+<ul>
+
+<li>
+Auf dem CIP-Login-Server <TT>rss6</TT> stehen das PHP-Skript <A HREF="#setfacl"><TT>setfacl.php</TT></A> und einige Abwandlungen davon (<TT>hide</TT>, <TT>grantserver</TT> und <TT>clearfacl</TT>) zur Verf&uuml;gung. Diese Skripten erledigen die meisten Aufgeben bez&uuml;glich Schreib- und Leserechte f&uuml;r den CGI-Server. <B>Sie funktionieren aber nur, wenn der Benutzer auf dem Rechner <TT>rss6</TT> eingeloggt ist.</B>
+</li>
+
+<li>
+Es stehen einige <A HREF="#Kochrezepte">vorgefertigte FACL-Dateien</A> zur Verf&uuml;gung, die verwendet werden k&ouml;nnen, um die Schreib- und Leserechte zu beeinflussen.
+</li>
+
+</ul>
+
+<p>Setzt man eine FACL auf eine Datei, so sieht man ein zus&auml;tzliches Pluszeichen in den Dateirechten (Unix: <I>mode</I>!) beim Kommando <TT>ls -l</TT>. Hatte die Datei nomalerweise z.B. die Rechte "<TT>-rw-r--r--</TT>", k&ouml;nnte "<TT>-rw-------+</TT>" mit <TT>ls&nbsp;-l</TT> erscheinen. Das Pluszeichen bedeutet, dass ein FACL f&uuml;r diese Datei aktiv ist. Will man die tatsch&auml;chlichen Rechte erfahren, so benutzt man das Kommando:<BR>
+    <TT>&nbsp;getfacl <I>datei</I></TT><BR>
+   Als Ergebnis liefert es:</p>
+
+<PRE>
+  # file: tt.log
+  # owner: mim09509
+  # group: rz
+  user::rw-
+  user:788:rwx            #effective:rw-
+  user:789:rwx            #effective:rw-
+  group::---              #effective:---
+  mask:rw-
+  other:---
+</PRE>
+
+<p>Die Benutzer 788 und 789 sind der WWW-Server (<TT>www-httpd</TT>) bzw. der MySQL-Server (<TT>mysqld</TT>), die innerhalb der campusweiten Unix-Domain (NIS+) unbekannt sind und deshalb nur mit UID identifiziert werden k&ouml;nnen. Ausschlaggebend ist die Angabe "<TT>#effective:rw-</TT>", die aus "<TT>user:788:rwx</TT>" und "<TT>mask:rw-</TT>" errechnet wird: Der Server darf in dieser Datei lesen und schreiben.</p>
+<p><B>Warnung</B>: Das Kommando <TT>chmod</TT> l&ouml;scht die Maske gelegentlich, was die FACL effektiv unwirksam macht. Dieses Kommano wird oft bei Samba oder beim "Secure Shell Client" automatisch ausgef&uuml;hrt. </p>
+<a name="setfacl" id="setfacl"><!--Ankerpunkt1--></a><a name="RZ_L4" id="RZ_L4"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text1">Das Kommando <TT>setfacl.php</TT></span></td>
+<td align="Right">
+<a href="#RZ_L3"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L5"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Die Skripten <TT>setfacl.php</TT>, <TT>hide</TT>, <TT>grantserver</TT> und <TT>clearfacl</TT> k&ouml;nnen benutzt werden, um FACLs zu &auml;ndern, und befinden sich im Verzeichnis <TT>/www-cgi/local/bin/</TT>. Dieses Verzeichnis wird nur an <TT>rss6</TT> exportiert. <B>Die Skripten funktionieren deshalb nur, wenn der Benutzer auf dem Rechner <TT>rss6</TT> eingeloggt ist.</B></p>
+<p>Das grundlegende Skript ist <TT>setfacl.php</TT>. Aufruf:<BR>
+     <TT>&nbsp;/www-cgi/local/bin/setfacl.php -<I>optionen</I> <I>datei[en]</I></TT><BR>
+     Die anderen Skripten sind Varianten, die die wichtigsten Aufgaben erledigen. Sie werden zuerst beschrieben.</p>
+<a name="hide" id="hide"><!--Ankerpunkt1--></a><a name="RZ_L5" id="RZ_L5"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">Dateien oder Verzeichnisse unsichtbar machen: <TT>hide</TT></span></td>
+<td align="Right">
+<a href="#RZ_L4"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L6"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Das Kommando<BR>
+     <TT>&nbsp;/www-cgi/local/bin/hide [-<I>optionen</I>] <I>datei[en]</I></TT><BR>
+     macht <TT><I>datei[en]</I></TT> (kann eine oder mehrere Dateien oder Verzeichnisse sein) nur f&uuml;r den Server lesbar und f&uuml;r den Besitzer les- und schreibbar. Die Optionen (in den meisten F&auml;llen nicht notwendig):</p>
+<table bgcolor="" border="0" cellpadding="2" cellspacing="2">
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-g</TT></td>
+<td>
+Falls Gruppenrechte f&uuml;r diese Datei vorhanden sind, werden sie in die FACL &uuml;bernommen. Diese Option ist in den meisten F&auml;llen kontraproduktiv: F&uuml;r einen Benutzer mit einem Studentenaccount z.B. (Gruppe <TT>stud</TT>) w&uuml;rden die Rechte "<TT>-rw-r----+</TT>" bedeuten, dass jeder andere Student die Datei anschauen k&ouml;nnte.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-r</TT></td>
+<td>
+Alle Verzeichnisse werden rekursiv ge&auml;ndert.</td>
+</tr>
+<tr bgcolor="" valign="Center">
+<td>
+<TT>-s</TT> oder <TT>-w</TT></td>
+<td>
+Die Leistung von <TT>grantserver</TT> wird zus&auml;tzlich durchgef&uuml;hrt: Die Datei soll f&uuml;r den Server schreibbar werden. Die genaue Wirkung wird unten beschrieben.</td>
+</tr>
+</table>
+<p>Das Skript <TT>hide</TT> wird verwendet, um den Inhalt bestimmter Dateien oder Verzeichnisse (z.B. Skripten, die MySQL-Passw&ouml;rter enthalten) zu sch&uuml;tzen. Es ist nicht notwendig s&auml;mtliche Dateien zu sch&uuml;tzen. Es reicht, wenn ein &uuml;bergeordnetes Verzeichnis gesch&uuml;tzt wird: nur der Server kann diese Hierarchieebene &uuml;berschreiten.</p>
+<a name="grantserver" id="grantserver"><!--Ankerpunkt1--></a><a name="RZ_L6" id="RZ_L6"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">Dateien oder Verzeichnisse f&uuml;r den Server schreibbar machen: <TT>grantserver</TT></span></td>
+<td align="Right">
+<a href="#RZ_L5"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L7"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Wenn ein PHP-Skript z.B. Dateien schreiben soll, kann das Kommando<BR>
+     <TT>&nbsp;/www-cgi/local/bin/grantserver [-<I>optionen</I>] <I>datei[en]</I></TT><BR>
+     verwendet werden. Die Angabe <TT><I>datei[en]</I></TT> kann eine oder mehrere Dateien oder Verzeichnisse sein. Die Auswirkung ist bei Dateien und bei Verzeichnissen unterschiedlich.</p>
+<p>Bei Einzeldateien werden dem WWW- und dem MySQL-Server Schreibrechte f&uuml;r die Dateien gegeben. Will man z.B. "Log"-Dateien mit der Funktion <A HREF="http://www-cgi.uni-regensburg.de/RZ/PHPlib/Dokumentation/rz_errlog.html#rz_errlog_log"><TT>rz_errlog_log()</TT></A> verwenden, muss man zwei Dateien (die Log-Datei und die Lock-Datei) erzeugen  und diese Dateien f&uuml;r den WWW-Server schreibbar machen:</p>
+<PRE>
+  touch session.log
+  touch session.lck
+  /www-cgi/local/bin/grantserver session.l*
+  getfacl session.log</PRE>
+<p>Das Ergebnis des <TT>getfacl</TT>-Kommandos ist</p>
+<PRE>
+  # file: session.log
+  # owner: www
+  # group: www
+  user::rw-
+  user:788:rw-                #effective:rw-
+  user:789:rw-                #effective:rw-
+  group::r--                #effective:r--
+  mask:rw-
+  other:r--</PRE>
+<p>Das hei&szlig;t: Der WWW- und der MySQL-Server d&uuml;rfen in diese Datei schreiben.</p>
+<p>Wenn ein Verzeichnis f&uuml;r den Server schreibbar ist, kann er auch neue Dateien erzeugen, die dann dem Server-Benutzer <TT>www-httpd</TT> (788) geh&ouml;ren. Wenn keine anderen Vorkehrungen getroffen werden, kann eine solche Datei nur vom Server gel&ouml;scht oder ge&auml;ndert werden. Der Besitzer des Verzeichnisses kann sie nicht l&ouml;schen. Um dieses Problem zu vermeiden, werden  sog. "default-users" in die FACL eingetragen:</p>
+<PRE>
+  # file: test/
+  # owner: mim09509
+  # group: rz
+  user::rwx
+  user:788:rwx                #effective:rwx
+  user:789:rwx                #effective:rwx
+  group::r-x                #effective:r-x
+  mask:rwx
+  other:r-x
+  default:user::rw-
+  default:user:788:rw-
+  default:user:789:rw-
+  default:user:mim09509:rw-
+  default:group::r--
+  default:mask:rw-
+  default:other:r--</PRE>
+<p>Dieses Kommando eignet sich gut f&uuml;r Verzeichnisse, in dennen der <A HREF="/RZ/PHPlib/Dokumentation/rz_misc.html">Auto-Cache-Mechanismus</A> verwendet wird.</p>
+<p>Die folgenden Optionen werden bei <TT>grantserver</TT> ber&uuml;cksichtigt:</p>
+<table bgcolor="" border="0" cellpadding="2" cellspacing="2">
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-r</TT></td>
+<td>
+Alle Verzeichnisse werden rekursiv ge&auml;ndert.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-h</TT></td>
+<td>
+Die Leistung von <TT>hide</TT> wird zus&auml;tzlich durchgef&uuml;hrt: Die Datei (das Verzeichnis) soll dann nur f&uuml;r den Server und f&uuml;r den Besitzer les- und schreibbar sein.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-g</TT></td>
+<td>
+Diese Option ist nur zusammen mit <TT>-h</TT> wirksam: Falls die Optionen <TT>-hg</TT> vorhanden sind, werden evtl. vorhandene Gruppenrechte f&uuml;r die gegebene Datei in die FACL &uuml;bernommen. (Siehe auch die Beschreibung von <TT>hide</TT>).</td>
+</tr>
+</table>
+<p>&nbsp;</p>
+<a name="clearfacl" id="clearfacl"><!--Ankerpunkt1--></a><a name="RZ_L7" id="RZ_L7"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">FACLs l&ouml;schen: <TT>clearfacl</TT></span></td>
+<td align="Right">
+<a href="#RZ_L6"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L8"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Um einmal gesetzte FACLs zu l&ouml;schen, benutzt man das Kommando<BR>
+     <TT>&nbsp;/www-cgi/local/bin/clearfacl [-<I>optionen</I>] <I>datei[en]</I></TT></p>
+<p>Diese Anweisung entfernt alle FACLs und setzt die Rechte auf "<TT>-rw-r--r--</TT>" f&uuml;r Dateien und auf "<TT>drwxr-xr-x</TT>" f&uuml;r Verzeichnisse. Es gibt folgende Optionen:</p>
+<table bgcolor="" border="0" cellpadding="2" cellspacing="2">
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-r</TT></td>
+<td>
+Alle Verzeichnisse werden rekursiv ge&auml;ndert.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-x</TT></td>
+<td>
+Alle Dateien sollen ausf&uuml;hrbar (<TT>-rwxr-xr-x</TT>) werden.</td>
+</tr>
+</table>
+<p>&nbsp;</p>
+<a name="setfacl_2" id="setfacl_2"><!--Ankerpunkt1--></a><a name="RZ_L8" id="RZ_L8"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">Benutzung des Kommandos <TT>setfacl.php</TT></span></td>
+<td align="Right">
+<a href="#RZ_L7"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L9"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Das Kommando<BR>
+     <TT>&nbsp;/www-cgi/local/bin/setfacl.php -<I>optionen</I> <I>datei[en]</I></TT><BR>
+     vereint die Leistungen von <TT>hide</TT>, <TT>grantserver</TT> und <TT>clearfacl</TT>. Die Optionen:</p>
+<table bgcolor="" border="0" cellpadding="2" cellspacing="2">
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-h</TT></td>
+<td>
+Die Datei soll nur f&uuml;r den Server lesbar und f&uuml;r den Besitzer les- und schreibbar werden. Die genaue Wirkung wird unter <A HREF="#hide"><TT>hide</TT></A> beschrieben.</td>
+</tr>
+<tr bgcolor="" valign="Middle">
+<td>
+<TT>-s</TT> oder <TT>-w</TT></td>
+<td>
+Die Datei soll f&uuml;r den Server schreibbar werden. Die genaue Wirkung wird unter <A HREF="#grantserver"><TT>grantserver</TT></A> beschrieben.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-c</TT></td>
+<td>
+Evtl. vorhandene FACLs werden aus der Datei entfernt. Die genaue Wirkung wird unter <A HREF="#clearfacl"><TT>clearfacl</TT></A> beschrieben.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-r</TT></td>
+<td>
+Alle Verzeichnisse werden rekursiv ge&auml;ndert.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-g</TT></td>
+<td>
+(nur mit <TT>-h</TT> wirksam) Falls Gruppenrechte f&uuml;r diese Datei vorhanden sind, werden sie in die FACL &uuml;bernommen. Diese Option ist in den meisten F&auml;llen kontraproduktiv: F&uuml;r einen Benutzer mit einem Studentenaccount z.B. (Gruppe <TT>stud</TT>) w&uuml;rden die Rechte "<TT>-rw-r-----+</TT>" bedeuten, dass jeder andere Student die Datei anschauen kann.</td>
+</tr>
+<tr bgcolor="" valign="Top">
+<td>
+<TT>-x</TT></td>
+<td>
+(nur mit <TT>-c</TT> wirksam) Alle Dateien sollen ausf&uuml;hrbar (<TT>-rwxr-xr-x</TT>) werden.</td>
+</tr>
+</table>
+<p>Dateien, Verzeichnisse und Optionen k&ouml;nnen in beliebiger Reihenfolge angegeben werden. Mehrere Optionen k&ouml;nnen zusammengefasst werden. Die Angabe "<TT>-hwr</TT>" wirkt z.B. wie "<TT>-h</TT> <TT>-w</TT> <TT>-r</TT>". </p>
+<p>Mindestens eine der Optionen <TT>-h</TT>, <TT>-w</TT> oder <TT>-c</TT> muss vorhanden sein, wobei <TT>-c</TT> nicht gleichzeitig mit <TT>-w</TT> oder <TT>-h</TT> erscheinen darf. (Eine FACL kann nicht gleichzeitig gesetzt und entfernt werden!)</p>
+<a name="Kochrezepte" id="Kochrezepte"><!--Ankerpunkt1--></a><a name="RZ_L9" id="RZ_L9"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text1">Kochrezepte f&uuml;r <TT>setfacl</TT></span></td>
+<td align="Right">
+<a href="#RZ_L8"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L10"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Das Kommando <TT>setfacl</TT> ist recht kompliziert. Es werden deshalb folgende vorgefertigte FACL-Dateien zur Verf&uuml;gung gestellt, die  mit <TT>setfacl</TT> verwendet werden k&ouml;nnen, um die Schreib- und Leserechte zu beeinflussen.</p>
+<PRE>
+  /www-cgi/ssl/secure/facl_dir_httpd_read
+  /www-cgi/ssl/secure/facl_dir_httpd_write
+  /www-cgi/ssl/secure/facl_file_httpd_read
+  /www-cgi/ssl/secure/facl_file_httpd_write
+  /www-cgi/ssl/secure/no_facl_dir
+  /www-cgi/ssl/secure/no_facl_file
+  /www-cgi/ssl/secure/no_facl_file-x
+</PRE>
+<p>Will man z.B. dem Server das Schreibrecht f&uuml;r eine einzelne Datei geben, gibt man das Kommando<BR>
+     <TT>&nbsp;setfacl -f /www-cgi/ssl/secure/facl_file_httpd_write <I>datei</I></TT><BR>
+     ein. Hatte die Datei vorher z.B. die Rechte "<TT>-rw-r--r--</TT>", erscheint jetzt "<TT>-rw-------+</TT>" mit <TT>ls&nbsp;-l</TT>. Das Pluszeichen bedeutet, dass eine FACL f&uuml;r diese Datei aktiv ist.</p>
+<p>Diese Methode hat gegen&uuml;ber <TT>setfacl.php</TT> den Vorteil, dass sie nicht nur auf dem CIP-Login-Server <TT>rss6</TT> sondern auf allen anderen Solaris-Rechnern funktioniert. Der Nachteil aber ist, dass der Dateibesitzer nicht ber&uuml;cksichtigt wird, so dass er Dateien, die von einem PHP-(Server-)Skript erzeugt werden, nicht mehr l&ouml;schen kann.</p>
+<p>Es folgen die Kochrezepte f&uuml;r Spezialf&auml;lle:</p>
+<a name="datei_read" id="datei_read"><!--Ankerpunkt1--></a><a name="RZ_L10" id="RZ_L10"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">Eine Datei nur f&uuml;r Owner und Server lesbar machen</span></td>
+<td align="Right">
+<a href="#RZ_L9"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L11"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Mit dem Kommando<BR>
+     <TT>&nbsp;setfacl -f /www-cgi/ssl/secure/facl_file_httpd_read <I>datei</I></TT><BR>
+     setzt man die Rechte f&uuml;r die Datei auf "<TT>-rw-------+</TT>". Jetzt kann der Owner die Datei schreiben und lesen, der Server kann nur lesen und andere Benutzer haben gar keine Rechte.</p>
+<a name="datei_write" id="datei_write"><!--Ankerpunkt1--></a><a name="RZ_L11" id="RZ_L11"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">Eine Datei nur f&uuml;r Owner und Server schreib- und lesbar machen</span></td>
+<td align="Right">
+<a href="#RZ_L10"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L12"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Mit dem Kommando<BR>
+     <TT>&nbsp;setfacl -f /www-cgi/ssl/secure/facl_file_httpd_write <I>datei</I></TT><BR>
+     setzt man die Rechte f&uuml;r die Datei auf "<TT>-rw-------+</TT>". Jetzt k&ouml;nnen Owner und Server die Datei schreiben und lesen, andere Benutzer haben keine Rechte.</p>
+<a name="dir_read" id="dir_read"><!--Ankerpunkt1--></a><a name="RZ_L12" id="RZ_L12"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">Ein Verzeichnis nur f&uuml;r Owner und Server lesbar machen</span></td>
+<td align="Right">
+<a href="#RZ_L11"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L13"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Mit dem Kommando<BR>
+     <TT>&nbsp;setfacl -f /www-cgi/ssl/secure/facl_dir_httpd_read <I>verzeichnis</I></TT><BR>
+     setzt man die Rechte f&uuml;r das Verzeichnis auf "<TT>drwx------+</TT>". Jetzt kann der Owner Dateien im Verzeichnis auflisten, erzeugen, schreiben und lesen. Der Server hat die Rechte <TT>r-x</TT> f&uuml;r das Verzeichnis und kann deshalb das Verzeichnis auflisten und alle Dateien prinzipiell lesen. Andere Benutzer haben keine Rechte.</p>
+<p>Der Server kann in solchen Verzeichnissen alle Dateien lesen, die entweder das <TT>r</TT>-Bit (<TT>-******r**</TT>) oder eine entspechende FACL gesetzt haben. Andere Benutzer k&ouml;nnen auf das Verzeichnis nicht zugreifen.</p>
+<a name="dir_write" id="dir_write"><!--Ankerpunkt1--></a><a name="RZ_L13" id="RZ_L13"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">Ein Verzeichnis nur f&uuml;r Owner und Server schreib- und lesbar machen</span></td>
+<td align="Right">
+<a href="#RZ_L12"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L14"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Mit dem Kommando<BR>
+     <TT>&nbsp;setfacl -f /www-cgi/ssl/secure/facl_dir_httpd_write <I>verzeichnis</I></TT><BR>
+     setzt man die Rechte f&uuml;r das Verzeichnis auf "<TT>drwx------+</TT>". Jetzt k&ouml;nnen der User  und der Server Dateien im Verzeichnis auflisten, kreieren, schreiben und lesen. Dateien, die beim <TT>setfacl</TT>-Kommando schon im Verzeichnis existiert haben, behalten ihre urspr&uuml;nglichen Rechte. Alle Dateien, die sp&auml;ter in diesem Verzeichnis neu erzeugt werden, k&ouml;nnen vom Erzeuger (User oder Server) gelesen und beschrieben werden. Der Server kann mit diesem Recht zwar neue Dateien im Verzeichnis erzeugen. Der Besitzer des Verzeichnisses kann solche Dateien aber nicht l&ouml;schen.</p>
+<a name="entfernen" id="entfernen"><!--Ankerpunkt1--></a><a name="RZ_L14" id="RZ_L14"><!--Ankerpunkt2--></a><table bgcolor="#DDDDDD" border="0" cellpadding="4" cellspacing="0" width="100%">
+<tr>
+<td align="Left">
+<span class="banner_text2">FACLs entfernen</span></td>
+<td align="Right">
+<a href="#RZ_L13"><img src="/images/button/db-lt.gif" alt="Prev" width="14" height="13" border="0" /></a>
+    <a href="#TOP"><img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" /></a>
+    <a href="#ENDE"><img src="/images/button/db-dn-t.gif" alt="Ende" width="13" height="18" border="0" /></a>  <a href="#RZ_L15"><img src="/images/button/db-rt.gif" alt="Next" width="14" height="13" border="0" /></a>
+</td>
+</tr>
+</table>
+<p>Mit dem Kommando<BR>
+     <TT>&nbsp;setfacl -f /www-cgi/ssl/secure/no_facl_dir <I>verzeichnis</I></TT><BR>
+     bzw.<BR>
+     <TT>&nbsp;setfacl -f /www-cgi/ssl/secure/no_facl_file <I>datei</I></TT><BR>
+     kann man die FACLs eines Verzeichnisses bzw. die einer Datei entfernen. Die Rechte werden jetzt "<TT>drwxr-xr-x</TT>" bzw. "<TT>-rw-r--r--</TT>".</p>
+<p>Will man eine Datei ausf&uuml;hrbar machen ("<TT>-rwxr-xr-x</TT>"), so benutzt man die Datei <TT>no_facl_file-x</TT>.</p>
+<a name="ENDE" id="ENDE"><!-- Standardfusszeile--></a><a name="RZ_L15" id="RZ_L15">&nbsp;</a><table border="0" cellpadding="0" cellspacing="0" width="100%">
+<tr bgcolor="#00008B">
+<td colspan="3">
+<img src="/images/allgemein/leer.gif" alt=" " width="1" height="4" border="0" /></td>
+</tr>
+<tr>
+<td colspan="3">
+<img src="/images/allgemein/leer.gif" alt=" " width="1" height="6" border="0" /></td>
+</tr>
+<tr class="fuss">
+<td align="Left">
+&copy;&nbsp;Universit&auml;t Regensburg. Letzte&nbsp;&Auml;nderung:&nbsp;31. Mai 05, <a href="http://www.uni-regensburg.de/Einrichtungen/Rechenzentrum/Orientierung/Mitarbeiter/mim09509.html">Mike Middleton</a></td>
+<td>
+<!--extra--></td>
+<td align="Right">
+<a href="#TOP">TOP <img src="/images/button/db-up-t.gif" alt="Top" width="13" height="18" border="0" ALIGN="Middle" /></a></td>
+</tr>
+</table>
+
+</BODY>
+</HTML>
