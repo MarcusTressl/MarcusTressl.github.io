@@ -349,7 +349,12 @@ Real Algebraic and Analytic Geometry - <a href="http://www.maths.manchester.ac.u
 <a href="http://jigsaw.w3.org/css-validator/check/referer" class="pale">Automatic CSS</a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <a href="http://validator.w3.org/checklink" class="pale">Manual Links</a>&nbsp;&nbsp;&nbsp;&nbsp;
 <a href="http://validator.w3.org/checklink?uri=http://localhost/html/www/index.php" class="pale">Automatic Links</a></div><hr><div align="right">Site maintained by
-<a href="https://marcustressl.github.io/">Marcus Tressl</a>. Last modified: Sunday, 29th November 2026.</div><div align="right">Local time: 2026-11-29 17:49:26 <a href="https://www.timeanddate.com/worldclock/converter.html?p1=302">Time zone converter</a></div><div align="right" id="datetime-display" style="font-family: monospace; font-size: 0.9rem;">
+<a href="https://marcustressl.github.io/">Marcus Tressl</a>. Last modified: Sunday, 29th November 2026.</div>
+<div align="right">
+  Local time: <span class="datetime-display"></span>.
+  <a href="https://www.timeanddate.com/worldclock/converter.html?p1=302">Time zone converter</a>
+</div>
+
 <script>
   (function () {
     const now = new Date();
@@ -362,10 +367,12 @@ Real Algebraic and Analytic Geometry - <a href="http://www.maths.manchester.ac.u
     const minutes = String(now.getMinutes()).padStart(2, "0");
     const seconds = String(now.getSeconds()).padStart(2, "0");
 
-    // Formats as YYYY-MM-DD HH:MM:SS in the user's local timezone
     const formattedDateTime = `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 
-    document.getElementById("datetime-display").textContent = formattedDateTime;
+    // Finds every element with the class and inserts the timestamp
+    document.querySelectorAll(".datetime-display").forEach(function (element) {
+      element.textContent = formattedDateTime;
+    });
   })();
 </script>
 </body></html>
